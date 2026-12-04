@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Goals</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f3e8ff, #ddd6fe, #e9d5ff);
+            padding: 25px;
+        }
+
+        .goals-card {
+            width: 100%;
+            max-width: 750px;
+            background: #ffffffed;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px #581c8720;
+            animation: fadeIn 0.5s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            color: #211337;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        header h1 i {
+            color: #7c3aed;
+            font-size: 45px;
+        }
+
+        header p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .progress-box {
+            padding: 22px;
+            background: #faf8ff;
+            border: 1px solid #ddd6fe;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 600;
+            color: #312344;
+            margin-bottom: 15px;
+        }
+
+        #completed-count {
+            color: #22c55e;
+        }
+
+        #percentage {
+            color: #6b7280;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 13px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #22c55e, #4ade80);
+            transition: width 0.4s ease;
+        }
+
+        .goal-form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .input-box {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 15px;
+            border: 2px solid #e5e0f2;
+            border-radius: 12px;
+            background: #faf9ff;
+            transition: 0.2s;
+        }
+
+        .input-box:focus-within {
+            border-color: #8b5cf6;
+        }
+
+        .input-box i {
+            color: #9ca3af;
+            font-size: 22px;
+        }
+
+        #goal-input {
+            width: 100%;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 16px 0;
+            background: transparent;
+            font-size: 15px;
+            color: #211337;
+        }
+
+        #goal-input::placeholder {
+            color: #9ca3af;
+        }
+
+        #add-goal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 15px 24px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        #add-goal i {
+            font-size: 22px;
+        }
+
+        #add-goal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #7c3aed40;
+        }
+
+        #goal-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .goal {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px;
+            border: 1px solid #e5e0f2;
+            border-radius: 12px;
+            background: #faf9ff;
+            animation: fadeIn 0.3s ease;
+            transition: 0.2s;
+        }
+
+        .goal:hover {
+            border-color: #c4b5fd;
+        }
+
+        .goal.completed {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .complete-btn {
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            background: transparent;
+            border: 2px solid #c4b5d5;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .completed .complete-btn {
+            background: #22c55e;
+            border-color: #22c55e;
+            color: white;
+        }
+
+        .goal-icon {
+            font-size: 24px;
+            color: #7c3aed;
+        }
+
+        .goal-name {
+            flex: 1;
+            min-width: 0;
+            font-size: 15px;
+            color: #211337;
+            overflow-wrap: anywhere;
+        }
+
+        .completed .goal-name {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .delete-btn {
+            flex-shrink: 0;
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: transparent;
+            color: #9ca3af;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 21px;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #9ca3af;
+        }
+
+        .empty-state i {
+            display: block;
+            font-size: 45px;
+            color: #c4b5fd;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .empty-state span {
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .goals-card {
+                padding: 22px 15px;
+            }
+
+            header h1 {
+                font-size: 29px;
+            }
+
+            header h1 i {
+                font-size: 34px;
+            }
+
+            header p {
+                font-size: 13px;
+            }
+
+            .progress-info {
+                font-size: 14px;
+            }
+
+            .goal-form {
+                gap: 8px;
+            }
+
+            #add-goal {
+                font-size: 12px;
+                padding: 12px;
+            }
+
+            #goal-input {
+                font-size: 13px;
+            }
+
+            .goal {
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .goal-name {
+                font-size: 13px;
+            }
+
+            .goal-icon {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="goals-card">
+
+        <header>
+            <h1>
+                <i class="ri-focus-3-line"></i>
+                Daily Goals
+            </h1>
+
+            <p>Set your goals, check them off, and track your daily progress.</p>
+        </header>
+
+        <div class="progress-box">
+
+            <div class="progress-info">
+                <p>
+                    <span id="completed-count">0</span>
+                    of
+                    <span id="total-count">0</span>
+                    completed
+                </p>
+
+                <span id="percentage">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar"></div>
+            </div>
+
+        </div>
+
+        <form class="goal-form">
+
+            <div class="input-box">
+                <i class="ri-pencil-line"></i>
+
+                <input
+                    type="text"
+                    id="goal-input"
+                    placeholder="Add a new goal..."
+                    autocomplete="off"
+                    aria-label="New goal"
+                >
+            </div>
+
+            <button type="submit" id="add-goal">
+                <i class="ri-add-line"></i>
+                Add Goal
+            </button>
+
+        </form>
+
+        <ul id="goal-list"></ul>
+
+        <footer>
+            Small steps today, meaningful progress tomorrow.
+        </footer>
+
+    </main>
+
+    <script>
+        const goalForm = document.querySelector(".goal-form");
+        const goalInput = document.querySelector("#goal-input");
+        const goalList = document.querySelector("#goal-list");
+
+        const completedCount = document.querySelector("#completed-count");
+        const totalCount = document.querySelector("#total-count");
+        const percentage = document.querySelector("#percentage");
+        const progressBar = document.querySelector("#progress-bar");
+
+        let goals = JSON.parse(localStorage.getItem("dailyGoals")) || [];
+
+        const saveGoals = () => {
+            localStorage.setItem("dailyGoals", JSON.stringify(goals));
+        };
+
+        const updateProgress = () => {
+            const total = goals.length;
+
+            const completed = goals.filter((goal) => {
+                return goal.completed;
+            }).length;
+
+            const progress = total === 0
+                ? 0
+                : Math.round((completed / total) * 100);
+
+            completedCount.textContent = completed;
+            totalCount.textContent = total;
+            percentage.textContent = `${progress}%`;
+            progressBar.style.width = `${progress}%`;
+        };
+
+        const renderGoals = () => {
+            goalList.innerHTML = "";
+
+            if (goals.length === 0) {
+                goalList.innerHTML = `
+                    <li class="empty-state">
+                        <i class="ri-focus-3-line"></i>
+                        <p>No goals yet</p>
+                        <span>Add your first goal to get started.</span>
+                    </li>
+                `;
+
+                updateProgress();
+                return;
+            }
+
+            goals.forEach((goal) => {
+                const li = document.createElement("li");
+
+                li.classList.add("goal");
+                li.dataset.id = goal.id;
+
+                if (goal.completed) {
+                    li.classList.add("completed");
+                }
+
+                li.innerHTML = `
+                    <button class="complete-btn"
+                        aria-label="Toggle goal completion"
+                        aria-pressed="${goal.completed}">
+                        <i class="ri-check-line"></i>
+                    </button>
+
+                    <i class="ri-focus-2-line goal-icon"></i>
+
+                    <span class="goal-name"></span>
+
+                    <button class="delete-btn" aria-label="Delete goal">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                `;
+
+                li.querySelector(".goal-name").textContent = goal.text;
+
+                goalList.appendChild(li);
+            });
+
+            updateProgress();
+        };
+
+        goalForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const text = goalInput.value.trim();
+
+            if (text === "") {
+                alert("Please enter a goal");
+                return;
+            }
+
+            const newGoal = {
+                id: Date.now(),
+                text: text,
+                completed: false
+            };
+
+            goals.push(newGoal);
+
+            saveGoals();
+            renderGoals();
+
+            goalInput.value = "";
+            goalInput.focus();
+        });
+
+        goalList.addEventListener("click", (e) => {
+            const goalElement = e.target.closest(".goal");
+
+            if (!goalElement) return;
+
+            const id = Number(goalElement.dataset.id);
+
+            if (e.target.closest(".complete-btn")) {
+                const goal = goals.find((goal) => goal.id === id);
+
+                if (goal) {
+                    goal.completed = !goal.completed;
+                }
+            }
+
+            else if (e.target.closest(".delete-btn")) {
+                goals = goals.filter((goal) => goal.id !== id);
+            }
+
+            else {
+                return;
+            }
+
+            saveGoals();
+            renderGoals();
+        });
+
+        renderGoals();
+    </script>
+
+</body>
+</html>

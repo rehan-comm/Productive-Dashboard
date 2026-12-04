@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main id="main">
+
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="ri-check-line"></i>
+                </div>
+
+                <div>
+                    <h1>Productivity Dashboard</h1>
+                    <p>Make your day productive</p>
+                </div>
+            </div>
+
+            <button class="theme-btn">
+                <i class="ri-moon-line"></i>
+                <span>Dark Mode</span>
+            </button>
+        </nav>
+
+        <section class="overview">
+
+            <div class="time-card">
+                <div class="time-content">
+                    <p id="date"><span class="day"></span>, <span class="date"></span> <span class="month"></span></p>
+                    <h2 id="time"><span class="hour"></span>:<span class="minute"></span>:<span class="second"></span>
+                        PM</h2>
+                </div>
+            </div>
+
+            <div class="weather-card">
+
+                <div class="weather-main">
+                    <i class="ri-sun-cloudy-fill weather-icon"></i>
+
+                    <div>
+                        <h3 id="location"></h3>
+                        <h2 id="temperature"></h2>
+                        <p id="condition"></p>
+                        <p id="weather-status"></p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <p>
+                        <i class="ri-drop-line"></i>
+                        Humidity: <span id="humidity"></span>
+                    </p>
+
+                    <p>
+                        <i class="ri-windy-line"></i>
+                        Wind: <span id="wind"></span>
+                    </p>
+
+                    <p>
+                        <i class="ri-rainy-line"></i>
+                        Rain: <span id="rain"></span>
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="features">
+
+            <button class="feature-card todo" data-feature="todo">
+                <div class="feature-icon">
+                    <i class="ri-list-check-3"></i>
+                </div>
+
+                <div class="feature-text">
+                    <h2>Todo List</h2>
+                    <p>Manage tasks</p>
+                </div>
+
+               <a href="todo.html"> <i class="ri-arrow-right-s-line arrow"></i></a>
+            </button>
+
+            <button class="feature-card planner" data-feature="planner">
+                <div class="feature-icon">
+                    <i class="ri-calendar-todo-line"></i>
+                </div>
+
+                <div class="feature-text">
+                    <h2>Daily Planner</h2>
+                    <p>Plan your day</p>
+                </div>
+
+                <a href="dailyPlanner.html"><i class="ri-arrow-right-s-line arrow"></i></a>
+            </button>
+
+            <button class="feature-card motivation" data-feature="motivation">
+                <div class="feature-icon">
+                    <i class="ri-double-quotes-l"></i>
+                </div>
+
+                <div class="feature-text">
+                    <h2>Motivation</h2>
+                    <p>Daily inspiration</p>
+                </div>
+
+              <a href="motivationQuotes.html">  <i class="ri-arrow-right-s-line arrow"></i></a>
+            </button>
+
+            <button class="feature-card pomodoro" data-feature="pomodoro">
+                <div class="feature-icon">
+                    <i class="ri-timer-line"></i>
+                </div>
+
+                <div class="feature-text">
+                    <h2>Pomodoro</h2>
+                    <p>Focus sessions</p>
+                </div>
+
+                <a href="timer.html"><i class="ri-arrow-right-s-line arrow"></i></a>
+            </button>
+
+            <button class="feature-card goals" data-feature="goals">
+                <div class="feature-icon">
+                    <i class="ri-focus-3-line"></i>
+                </div>
+
+                <div class="feature-text">
+                    <h2>Daily Goals</h2>
+                    <p>Track progress</p>
+                </div>
+
+                <a href="dailyGoal.html"><i class="ri-arrow-right-s-line arrow"></i></a>
+            </button>
+
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

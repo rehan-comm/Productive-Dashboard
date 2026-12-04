@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Timer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffd5b5, #ff8a91, #ffd2b5);
+            padding: 20px;
+        }
+
+        .timer-card {
+            width: 100%;
+            max-width: 550px;
+            background: #fffafa;
+            padding: 35px;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px #9b1c1c25;
+            animation: fadeIn 0.6s ease;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 55px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            color: #991b1b;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .timer-circle {
+            width: 310px;
+            height: 310px;
+            max-width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: conic-gradient(#ff493b 0%,
+                    #ff7968 40%,
+                    #fcd5d2 40%,
+                    #fcd5d2 100%);
+            padding: 14px;
+            margin: 0 auto 30px;
+        }
+
+        .timer-content {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fffafa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        #session-type {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 30px;
+        }
+
+        .countdown {
+            display: flex;
+            align-items: center;
+            color: #991b1b;
+            font-size: 72px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tomato {
+            font-size: 42px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .controls button {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .controls button i {
+            font-size: 22px;
+        }
+
+        #start-btn {
+            background: linear-gradient(135deg, #ff5845, #dc2626);
+            color: white;
+            box-shadow: 0 6px 15px #dc262625;
+        }
+
+        #pause-btn,
+        #reset-btn {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .controls button:hover {
+            transform: translateY(-3px);
+            filter: brightness(0.97);
+        }
+
+        .controls button:active {
+            transform: scale(0.95);
+        }
+
+        .presets {
+            border-top: 1px solid #f0dede;
+            padding-top: 22px;
+        }
+
+        .presets h3 {
+            font-size: 16px;
+            color: #991b1b;
+            margin-bottom: 15px;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .preset-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid #f0dede;
+            border-radius: 10px;
+            color: #991b1b;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .preset-btn i {
+            font-size: 20px;
+        }
+
+        .preset-btn.active,
+        .preset-btn:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timer-card {
+                padding: 24px 16px;
+                border-radius: 20px;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            header p {
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 42px;
+            }
+
+            .timer-circle {
+                width: 260px;
+                height: auto;
+            }
+
+            .countdown {
+                font-size: 58px;
+            }
+
+            #session-type {
+                font-size: 13px;
+            }
+
+            .controls {
+                gap: 8px;
+            }
+
+            .controls button {
+                font-size: 13px;
+                padding: 13px 8px;
+            }
+
+            .controls button i {
+                font-size: 18px;
+            }
+
+            .preset-btn {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="timer-card">
+
+        <header>
+            <div class="logo">🍅</div>
+
+            <div>
+                <h1>Focus Timer</h1>
+                <p>Stay productive with focused sessions</p>
+            </div>
+        </header>
+
+        <div class="timer-circle">
+
+            <div class="timer-content">
+
+                <span id="session-type">Work Session</span>
+
+                <div class="countdown">
+                    <span id="minutes">25</span>
+                    <span>:</span>
+                    <span id="seconds">00</span>
+                </div>
+
+                <span class="tomato">🍅</span>
+
+            </div>
+
+        </div>
+
+        <div class="controls">
+
+            <button id="start-btn">
+                <i class="ri-play-fill"></i>
+                Start
+            </button>
+
+            <button id="pause-btn">
+                <i class="ri-pause-fill"></i>
+                Pause
+            </button>
+
+            <button id="reset-btn">
+                <i class="ri-restart-line"></i>
+                Reset
+            </button>
+
+        </div>
+
+        <div class="presets">
+
+            <h3>Session Presets</h3>
+
+            <div class="preset-buttons">
+
+                <button class="preset-btn active" id="work-btn">
+                    <i class="ri-computer-line"></i>
+                    Work 25m
+                </button>
+
+                <button class="preset-btn" id="break-btn">
+                    <i class="ri-cup-line"></i>
+                    Break 5m
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const minutes = document.querySelector("#minutes");
+        const seconds = document.querySelector("#seconds");
+
+        const startBtn = document.querySelector("#start-btn");
+        const pauseBtn = document.querySelector("#pause-btn");
+        const resetBtn = document.querySelector("#reset-btn");
+
+        const workBtn = document.querySelector("#work-btn");
+        const breakBtn = document.querySelector("#break-btn");
+
+        const sessionType = document.querySelector("#session-type");
+        const timerCircle = document.querySelector(".timer-circle");
+
+        let totalSeconds = 25 * 60;
+        let sessionDuration = 25 * 60;
+        let timer = null;
+        let isWorkSession = true;
+
+        const updateTimer = () => {
+            const min = Math.floor(totalSeconds / 60);
+            const sec = totalSeconds % 60;
+
+            minutes.textContent = String(min).padStart(2, "0");
+            seconds.textContent = String(sec).padStart(2, "0");
+
+            const progress = (totalSeconds / sessionDuration) * 100;
+
+            timerCircle.style.background = `conic-gradient(
+        #ff493b ${progress}%,
+        #fcd5d2 ${progress}%
+    )`;
+        };
+
+        const pauseTimer = () => {
+            clearInterval(timer);
+            timer = null;
+        };
+
+        const setSession = (isWork) => {
+            pauseTimer();
+
+            isWorkSession = isWork;
+
+            sessionDuration = isWork ? 25 * 60 : 5 * 60;
+            totalSeconds = sessionDuration;
+
+            sessionType.textContent = isWork
+                ? "Work Session"
+                : "Break Session";
+
+            workBtn.classList.toggle("active", isWork);
+            breakBtn.classList.toggle("active", !isWork);
+
+            updateTimer();
+        };
+
+        const startTimer = () => {
+            if (timer !== null) return;
+
+            timer = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    updateTimer();
+                }
+
+                if (totalSeconds === 0) {
+                    setSession(!isWorkSession);
+                }
+            }, 1000);
+        };
+
+        startBtn.addEventListener("click", startTimer);
+
+        pauseBtn.addEventListener("click", pauseTimer);
+
+        resetBtn.addEventListener("click", () => {
+            pauseTimer();
+            totalSeconds = sessionDuration;
+            updateTimer();
+        });
+
+        workBtn.addEventListener("click", () => {
+            setSession(true);
+        });
+
+        breakBtn.addEventListener("click", () => {
+            setSession(false);
+        });
+
+        updateTimer();
+
+    </script>
+
+</body>
+
+</html>

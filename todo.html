@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <title>Todo List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e0d9ff, #b5b4ff, #e9d5ff);
+            background-size: 300% 300%;
+            animation: gradientMove 10s ease infinite;
+            padding: 20px;
+        }
+
+        .todo-container {
+            width: 100%;
+            max-width: 850px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ffffff;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(76, 29, 149, 0.15);
+            backdrop-filter: blur(15px);
+            animation: slideUp 0.7s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .heading i {
+            font-size: 48px;
+            color: #6339d4;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+            color: #111827;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        #task-input {
+            flex: 1;
+            min-width: 0;
+            padding: 16px;
+            border: 2px solid #dedbe9;
+            border-radius: 12px;
+            background: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #task-input:focus {
+            border-color: #7047eb;
+            box-shadow: 0 0 0 4px rgba(112, 71, 235, 0.12);
+        }
+
+        .add-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #7047eb, #5125b8);
+            color: white;
+            padding: 15px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn i {
+            font-size: 22px;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(99, 57, 212, 0.3);
+        }
+
+        .add-btn:active {
+            transform: scale(0.96);
+        }
+
+        .task-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            transition: 0.3s;
+            animation: taskAppear 0.5s ease both;
+        }
+
+        .task:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .task:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .task:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .task:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .task-name {
+            font-size: 16px;
+            color: #1f2937;
+            overflow-wrap: anywhere;
+        }
+
+        .task-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .complete-btn,
+        .important-btn,
+        .delete-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.25s;
+        }
+
+        .complete-btn {
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+
+        .important-btn {
+            color: #9ca3af;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+        }
+
+        .delete-btn {
+            color: #ef4444;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+        }
+
+        .complete-btn:hover {
+            color: #22c55e;
+            transform: scale(1.15);
+        }
+
+        .important-btn:hover {
+            background: #fef3c7;
+            color: #f59e0b;
+            transform: scale(1.1);
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+            transform: scale(1.1);
+        }
+
+        .task.important {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .task.important .important-btn {
+            color: #f59e0b;
+        }
+
+        .task.completed {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .task.completed .task-name {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .task.completed .complete-btn {
+            color: #22c55e;
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .task-count {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .clear-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 12px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .clear-btn:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fca5a5;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes taskAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes gradientMove {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .todo-container {
+                padding: 22px;
+                border-radius: 18px;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+            .heading i {
+                font-size: 36px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+            .input-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+            .task {
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .task-left {
+                gap: 9px;
+            }
+
+            .task-name {
+                font-size: 14px;
+            }
+
+            .task-actions {
+                gap: 5px;
+            }
+
+            .important-btn,
+            .delete-btn {
+                width: 30px;
+                height: 32px;
+                font-size: 21px;
+            }
+
+            .complete-btn {
+                font-size: 22px;
+            }
+
+            .footer {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .clear-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="todo-container">
+
+        <div class="header">
+            <div class="heading">
+                <i class="ri-task-line"></i>
+                <h1>Todo List</h1>
+            </div>
+            <p>Add, manage, and track your tasks.</p>
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="task-input" placeholder="Enter a task..." aria-label="New task">
+
+            <button class="add-btn">
+                <i class="ri-add-line"></i>
+                Add Task
+            </button>
+        </div>
+
+        <ul class="task-list" id="task-list">
+
+            <li class="task">
+                <div class="task-left">
+                    <button class="complete-btn" aria-label="Complete task">
+                        <i class="ri-checkbox-blank-line"></i>
+                    </button>
+
+                    <span class="task-name">
+                        Complete JavaScript assignment
+                    </span>
+                </div>
+
+                <div class="task-actions">
+                    <button class="important-btn" aria-label="Mark important">
+                        <i class="ri-star-line"></i>
+                    </button>
+
+                    <button class="delete-btn" aria-label="Delete task">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                </div>
+            </li>
+
+            <li class="task important">
+                <div class="task-left">
+                    <button class="complete-btn" aria-label="Complete task">
+                        <i class="ri-checkbox-blank-line"></i>
+                    </button>
+
+                    <span class="task-name">
+                        Prepare for the test
+                    </span>
+                </div>
+
+                <div class="task-actions">
+                    <button class="important-btn" aria-label="Remove importance">
+                        <i class="ri-star-fill"></i>
+                    </button>
+
+                    <button class="delete-btn" aria-label="Delete task">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                </div>
+            </li>
+
+            <li class="task completed">
+                <div class="task-left">
+                    <button class="complete-btn" aria-label="Undo completion">
+                        <i class="ri-checkbox-fill"></i>
+                    </button>
+
+                    <span class="task-name">
+                        Read chapter 5
+                    </span>
+                </div>
+
+                <div class="task-actions">
+                    <button class="important-btn" aria-label="Mark important">
+                        <i class="ri-star-line"></i>
+                    </button>
+
+                    <button class="delete-btn" aria-label="Delete task">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                </div>
+            </li>
+
+
+
+        </ul>
+
+        <div class="footer">
+            <p class="task-count">
+                <span id="total-count">4</span> tasks
+                (<span id="completed-count">1</span> completed)
+            </p>
+
+            <button class="clear-btn">
+                <i class="ri-delete-bin-line"></i>
+                Clear Completed
+            </button>
+        </div>
+
+    </main>
+    <script>
+
+        const task_list = document.querySelector(".task-list")
+        const task_input = document.querySelector("#task-input")
+        const task_create_btn = document.querySelector(".add-btn")
+
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || []
+
+        const saveTasks = () => {
+            localStorage.setItem("tasks", JSON.stringify(tasks))
+        }
+
+        const renderTasks = () => {
+
+            task_list.innerHTML = ""
+
+            tasks.forEach((task, index) => {
+
+                const li = document.createElement("li")
+                li.classList.add("task")
+
+                li.innerHTML = `
+            <div class="task-left">
+                <button onclick="markComplete(${index})" class="complete-btn">
+                    <i class="${task.completed ? 'ri-checkbox-fill' : 'ri-checkbox-blank-line'}"></i>
+                </button>
+
+                <span class="task-name"></span>
+            </div>
+
+            <div class="task-actions">
+                <button onclick="markImportant(${index})" class="important-btn">
+                    <i class="${task.important ? 'ri-star-fill' : 'ri-star-line'}"></i>
+                </button>
+
+                <button onclick="deleteTask(${index})" class="delete-btn">
+                    <i class="ri-delete-bin-line"></i>
+                </button>
+            </div>
+        `
+
+                li.querySelector(".task-name").textContent = task.title
+
+                if (task.important) {
+                    li.classList.add("important")
+                }
+
+                if (task.completed) {
+                    li.classList.add("completed")
+                }
+
+                task_list.appendChild(li)
+            })
+        }
+
+        const markComplete = (index) => {
+            tasks[index].completed = !tasks[index].completed
+
+            saveTasks()
+            renderTasks()
+        }
+
+        const markImportant = (index) => {
+            tasks[index].important = !tasks[index].important
+
+            saveTasks()
+            renderTasks()
+        }
+
+        const deleteTask = (index) => {
+            tasks.splice(index, 1)
+
+            saveTasks()
+            renderTasks()
+        }
+
+        const createTask = () => {
+
+            if (task_input.value.trim() === "") {
+                alert("Fill the form")
+                return
+            }
+
+            tasks.push({
+                title: task_input.value.trim(),
+                completed: false,
+                important: false
+            })
+
+            saveTasks()
+            renderTasks()
+
+            task_input.value = ""
+        }
+
+        task_create_btn.addEventListener("click", createTask)
+
+        task_input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                createTask()
+            }
+        })
+
+        renderTasks()
+
+    </script>
+</body>
+
+</html>

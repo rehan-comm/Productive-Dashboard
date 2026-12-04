@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivation Quote</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ddd6fe, #fae8ff);
+            padding: 20px;
+        }
+
+        .quote-card {
+            width: 100%;
+            max-width: 750px;
+            background: #ffffffeb;
+            padding: 40px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 20px 50px #581c8720;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .quote-icon {
+            width: 65px;
+            height: 65px;
+            background: #ede9fe;
+            color: #6b21a8;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #241238;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .quote-box {
+            background: #f0eafa;
+            padding: 30px 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        #quote-text {
+            font-size: 26px;
+            font-style: italic;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #35204d;
+            overflow-wrap: anywhere;
+        }
+
+        #author {
+            margin-top: 18px;
+            font-size: 18px;
+            color: #7e22ce;
+            font-weight: 600;
+        }
+
+        #new-quote {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #9333ea, #6b21a8);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #new-quote i {
+            font-size: 24px;
+            transition: 0.4s ease;
+        }
+
+        #new-quote:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #9333ea40;
+        }
+
+        #new-quote:hover i {
+            transform: rotate(180deg);
+        }
+
+        #new-quote:active {
+            transform: scale(0.96);
+        }
+
+        #new-quote:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #status {
+            font-size: 14px;
+            color: #7e22ce;
+            margin-top: 15px;
+        }
+
+        #status:empty {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .quote-card {
+                padding: 25px 18px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .quote-box {
+                padding: 25px 15px;
+            }
+
+            #quote-text {
+                font-size: 20px;
+            }
+
+            #author {
+                font-size: 15px;
+            }
+
+            #new-quote {
+                font-size: 16px;
+                padding: 14px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="quote-card">
+
+        <div class="quote-icon">
+            <i class="ri-double-quotes-l"></i>
+        </div>
+
+        <h1>✨ Motivation Quote</h1>
+
+        <p class="subtitle">
+            A little motivation to keep you going!
+        </p>
+
+        <div class="quote-box">
+
+            <p id="quote-text">
+                "Every small step forward is a chance to learn and grow."
+            </p>
+
+            <p id="author">Rehan</p>
+
+        </div>
+
+        <button id="new-quote">
+            <i class="ri-refresh-line"></i>
+            New Quote
+        </button>
+
+        <p id="status" role="status"></p>
+
+    </main>
+
+    <script>
+        const newBtn = document.querySelector("#new-quote")
+        const auther_t = document.querySelector("#author")
+        const quote_t = document.querySelector("#quote-text")
+
+        newBtn.addEventListener("click", async () => {
+            const res = await fetch("https://dummyjson.com/quotes/random    ")
+            const data = await res.json()
+            const auth_name = data.author
+            const quote_text = data.quote
+            auther_t.textContent = auth_name
+            quote_t.textContent = quote_text
+        })
+    </script>
+
+</body>
+
+</html>
